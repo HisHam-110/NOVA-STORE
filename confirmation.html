@@ -1,0 +1,268 @@
+<!--
+    Team: NOVA STORE
+    Page: Order Confirmation (confirmation.html)
+    Developed by: Omar Gamal
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - NOVA STORE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+        .steps { text-align: center; margin-bottom: 25px; font-size: 14px; color: var(--color-success); font-weight: 700; }
+
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .banner { text-align: center; }
+        .check-circle {
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: #DCFCE7;
+            color: var(--color-success);
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .banner h1 { font-size: 28px; margin-bottom: 8px; }
+        .banner p { color: var(--color-text-secondary); margin-bottom: 20px; }
+
+        .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .meta-box {
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: left;
+            font-size: 13px;
+        }
+        .meta-box strong { display: block; font-size: 15px; margin-top: 4px; }
+
+        .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 25px; }
+        .card h2 { font-size: 18px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--color-border); }
+
+        .item-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 1px solid var(--color-border);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .actions { text-align: center; }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            margin: 6px;
+        }
+        .btn-outline { background: var(--color-surface); color: var(--color-navy); border: 1px solid var(--color-border); }
+
+        @media (max-width: 768px) {
+            .meta-grid, .two-col { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section - NOVA STORE - Developed by Abdulrahim -->
+
+    <header class="main-header">
+        <div class="header-container">
+
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.5"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 20 6.5v11L12 22 4 17.5v-11L12 2Z"/>
+                        <path d="m4 6.5 8 5 8-5M12 11.5V22"/>
+                    </svg>
+                </span>
+                <span>NOVA STORE</span>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="catalogue.html">Catalogue</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+
+                <!-- Search -->
+                <form class="search-box" action="catalogue-search.html">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 5 5"/>
+                    </svg>
+                    <input type="search" name="q"
+                           placeholder="Search headphones, lamps...">
+                </form>
+
+                <!-- Account -->
+                <a href="login.html" class="header-link">
+                    
+                    <span>Log In</span>
+                </a>
+                <a href="register.html" class="header-link">
+                    
+                    <span>Register</span>
+                </a>
+
+                <!-- Cart -->
+                <a href="cart.html" class="header-link cart-link">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 7h12l1 14H5L6 7Z"/>
+                        <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+                    </svg>
+                    <span>Cart</span>
+                    <span class="cart-count">2</span>
+                </a>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <p class="steps">
+            &#10003; 1. Shopping Cart &rarr; &#10003; 2. Checkout &rarr; &#10003; 3. Confirmation
+        </p>
+
+        <section class="card banner">
+            <div class="check-circle">&#10003;</div>
+            <h1>Thank You! Your Order Is Confirmed</h1>
+            <p>We received your order and sent a receipt with tracking details to your email.</p>
+
+            <div class="meta-grid">
+                <div class="meta-box">Order Number<strong>#NV-2026-4819</strong></div>
+                <div class="meta-box">Order Date<strong>Dec 7, 2026</strong></div>
+                <div class="meta-box">Delivery<strong>1&ndash;2 Business Days</strong></div>
+                <div class="meta-box">Total Paid<strong>$300.24</strong></div>
+            </div>
+        </section>
+
+        <section class="two-col">
+            <div class="card">
+                <h2>Items Ordered</h2>
+                <div class="item-row"><span>Nova Pulse Smart Speaker &times; 1</span><strong>$129.00</strong></div>
+                <div class="item-row"><span>Nova Key75 Mechanical Keyboard &times; 1</span><strong>$149.00</strong></div>
+                <div class="item-row"><span>Shipping</span><strong style="color: var(--color-success);">FREE</strong></div>
+                <div class="item-row"><span>Tax (8%)</span><strong>$22.24</strong></div>
+                <div class="total-row"><span>Total</span><span>$300.24</span></div>
+            </div>
+
+            <div class="card">
+                <h2>Delivery &amp; Payment</h2>
+                <p style="line-height: 1.7; font-size: 14px;">
+                    <strong>Address:</strong><br>
+                    Omar Gamal<br>
+                    14 El-Tahrir St, Dokki, Cairo, Egypt<br><br>
+                    <strong>Payment:</strong> Card ending in 8842<br>
+                    <strong>Shipping:</strong> Express (1&ndash;2 Days)
+                </p>
+            </div>
+        </section>
+
+        <div class="actions">
+            <a href="catalogue.html" class="btn btn-primary">Continue Shopping</a>
+            <a href="index.html" class="btn btn-outline">Back to Home</a>
+        </div>
+    </main>
+
+<!-- Footer Section - NOVA STORE - Developed by Abdulrahim -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- Brand Information -->
+        <div class="footer-column footer-brand">
+            <a href="index.html" class="footer-logo">
+                <span class="footer-logo-icon">N</span>
+                NOVA STORE
+            </a>
+
+            <p>
+                Discover premium technology products designed
+                to make your everyday life smarter and easier.
+            </p>
+
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="LinkedIn">IN</a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalogue.html">Catalogue</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-column">
+            <h3>Customer Service</h3>
+            <ul>
+                <li><a href="login.html">My Account</a></li>
+                <li><a href="cart.html">Shopping Cart</a></li>
+                <li><a href="checkout.html">Checkout</a></li>
+                <li><a href="contact.html">Help & Support</a></li>
+            </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer-column">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="catalogue-category.html">Audio & Sound</a></li>
+                <li><a href="catalogue-category.html">Desk & Workspace</a></li>
+                <li><a href="catalogue-category.html">Smart Lighting</a></li>
+                <li><a href="catalogue.html">All Products</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <p>&copy; 2026 NOVA STORE. All rights reserved.</p>
+
+        <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+    </div>
+
+</footer>
+
+</body>
+</html>

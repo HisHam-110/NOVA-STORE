@@ -1,0 +1,324 @@
+<!--
+    Team: NOVA STORE
+    Page: Checkout (checkout.html)
+    Developed by: Omar Gamal
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - NOVA STORE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .steps { text-align: center; margin-bottom: 25px; font-size: 14px; color: var(--color-text-secondary); }
+        .steps .active { color: var(--color-primary); font-weight: 700; }
+
+        .checkout-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 25px; align-items: start; }
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        .card h2 { font-size: 18px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--color-border); }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .full { grid-column: 1 / -1; }
+        label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 14px;
+            background: var(--color-background);
+        }
+
+        .radio-box {
+            display: block;
+            padding: 12px 14px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .radio-box input { width: auto; margin-right: 8px; }
+
+        .summary-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 14px; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 1px solid var(--color-border);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .btn-order {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-layout, .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section - NOVA STORE - Developed by Abdulrahim -->
+
+    <header class="main-header">
+        <div class="header-container">
+
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.5"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 20 6.5v11L12 22 4 17.5v-11L12 2Z"/>
+                        <path d="m4 6.5 8 5 8-5M12 11.5V22"/>
+                    </svg>
+                </span>
+                <span>NOVA STORE</span>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="catalogue.html">Catalogue</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+
+                <!-- Search -->
+                <form class="search-box" action="catalogue-search.html">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 5 5"/>
+                    </svg>
+                    <input type="search" name="q"
+                           placeholder="Search headphones, lamps...">
+                </form>
+
+                <!-- Account -->
+                <a href="login.html" class="header-link">
+                    
+                    <span>Log In</span>
+                </a>
+                <a href="register.html" class="header-link">
+                    
+                    <span>Register</span>
+                </a>
+
+                <!-- Cart -->
+                <a href="cart.html" class="header-link cart-link">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 7h12l1 14H5L6 7Z"/>
+                        <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+                    </svg>
+                    <span>Cart</span>
+                    <span class="cart-count">2</span>
+                </a>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <p class="steps">
+            <a href="cart.html">1. Shopping Cart</a> &rarr; <span class="active">2. Checkout</span> &rarr; 3. Confirmation
+        </p>
+
+        <h1 style="margin-bottom: 20px;">Checkout</h1>
+
+        <section class="checkout-layout">
+            <form action="confirmation.html" method="get">
+                <div class="card">
+                    <h2>1. Shipping Details</h2>
+                    <div class="form-grid">
+                        <div>
+                            <label for="fname">First Name</label>
+                            <input type="text" id="fname" name="first_name" placeholder="Omar" required>
+                        </div>
+                        <div>
+                            <label for="lname">Last Name</label>
+                            <input type="text" id="lname" name="last_name" placeholder="Gamal" required>
+                        </div>
+                        <div>
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="omar@example.com" required>
+                        </div>
+                        <div>
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+20 100 000 0000" required>
+                        </div>
+                        <div class="full">
+                            <label for="address">Street Address</label>
+                            <input type="text" id="address" name="address" placeholder="14 El-Tahrir St, Dokki" required>
+                        </div>
+                        <div>
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" placeholder="Cairo" required>
+                        </div>
+                        <div>
+                            <label for="country">Country</label>
+                            <select id="country" name="country">
+                                <option value="EG" selected>Egypt</option>
+                                <option value="SA">Saudi Arabia</option>
+                                <option value="AE">UAE</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>2. Delivery Method</h2>
+                    <label class="radio-box">
+                        <input type="radio" name="shipping" value="express" checked> Express Shipping (1&ndash;2 Days) &mdash; FREE
+                    </label>
+                    <label class="radio-box">
+                        <input type="radio" name="shipping" value="sameday"> Same-Day Courier &mdash; $12.00
+                    </label>
+                </div>
+
+                <div class="card">
+                    <h2>3. Payment Method</h2>
+                    <label class="radio-box">
+                        <input type="radio" name="payment" value="card" checked> Credit / Debit Card
+                    </label>
+                    <label class="radio-box">
+                        <input type="radio" name="payment" value="cod"> Cash on Delivery
+                    </label>
+
+                    <div class="form-grid" style="margin-top: 14px;">
+                        <div class="full">
+                            <label for="card-num">Card Number</label>
+                            <input type="text" id="card-num" name="card_number" placeholder="4532 **** **** 8842">
+                        </div>
+                        <div>
+                            <label for="exp">Expiry Date</label>
+                            <input type="text" id="exp" name="exp" placeholder="08/29">
+                        </div>
+                        <div>
+                            <label for="cvv">CVV</label>
+                            <input type="password" id="cvv" name="cvv" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary btn-order">Place Order &mdash; $300.24</button>
+            </form>
+
+            <aside class="card">
+                <h2>Order Summary</h2>
+                <div class="summary-item">
+                    <span>Nova Pulse Smart Speaker &times; 1</span>
+                    <strong>$129.00</strong>
+                </div>
+                <div class="summary-item" style="padding-bottom: 14px; border-bottom: 1px solid var(--color-border);">
+                    <span>Nova Key75 Mechanical Keyboard &times; 1</span>
+                    <strong>$149.00</strong>
+                </div>
+
+                <div class="summary-row"><span>Subtotal</span><strong>$278.00</strong></div>
+                <div class="summary-row"><span>Shipping</span><strong style="color: var(--color-success);">FREE</strong></div>
+                <div class="summary-row"><span>Tax (8%)</span><strong>$22.24</strong></div>
+                <div class="total-row"><span>Total</span><span>$300.24</span></div>
+            </aside>
+        </section>
+    </main>
+
+<!-- Footer Section - NOVA STORE - Developed by Abdulrahim -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- Brand Information -->
+        <div class="footer-column footer-brand">
+            <a href="index.html" class="footer-logo">
+                <span class="footer-logo-icon">N</span>
+                NOVA STORE
+            </a>
+
+            <p>
+                Discover premium technology products designed
+                to make your everyday life smarter and easier.
+            </p>
+
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="LinkedIn">IN</a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalogue.html">Catalogue</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-column">
+            <h3>Customer Service</h3>
+            <ul>
+                <li><a href="login.html">My Account</a></li>
+                <li><a href="cart.html">Shopping Cart</a></li>
+                <li><a href="checkout.html">Checkout</a></li>
+                <li><a href="contact.html">Help & Support</a></li>
+            </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer-column">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="catalogue-category.html">Audio & Sound</a></li>
+                <li><a href="catalogue-category.html">Desk & Workspace</a></li>
+                <li><a href="catalogue-category.html">Smart Lighting</a></li>
+                <li><a href="catalogue.html">All Products</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <p>&copy; 2026 NOVA STORE. All rights reserved.</p>
+
+        <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+    </div>
+
+</footer>
+
+</body>
+</html>

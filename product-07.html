@@ -1,0 +1,334 @@
+<!--
+    Team: NOVA STORE
+    Page: Product Details - Nova Glide Wireless Mouse (product-07.html)
+    Developed by: Omar Gamal
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Glide Wireless Mouse - NOVA STORE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .breadcrumb { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 20px; }
+        .breadcrumb a:hover { color: var(--color-primary); }
+
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .product-box { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: start; }
+        .product-img { width: 100%; border-radius: 10px; border: 1px solid var(--color-border); }
+
+        .tag {
+            display: inline-block;
+            background: #EFF6FF;
+            color: var(--color-primary);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .product-info h1 { font-size: 28px; margin-bottom: 8px; }
+        .rating { color: var(--color-warning); font-size: 14px; font-weight: 700; margin-bottom: 15px; }
+        .rating span { color: var(--color-success); margin-left: 12px; }
+
+        .price { font-size: 28px; font-weight: 700; margin: 15px 0; }
+        .old-price { font-size: 16px; color: var(--color-text-secondary); text-decoration: line-through; margin-left: 8px; }
+        .desc { color: #374151; line-height: 1.6; margin-bottom: 18px; }
+
+        .options { margin-bottom: 18px; }
+        .options label { margin-right: 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+        .buy-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .qty-input {
+            width: 65px;
+            padding: 10px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .btn-dark { background: var(--color-navy); color: var(--color-surface); }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .card h2 { font-size: 20px; margin-bottom: 15px; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px 8px; border-bottom: 1px solid var(--color-border); text-align: left; font-size: 14px; }
+        th { color: var(--color-text-secondary); width: 40%; }
+
+        .review { background: var(--color-background); padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+        .review p { font-size: 14px; color: #374151; margin-top: 6px; line-height: 1.5; }
+
+        .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .related-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .related-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+        .related-body { padding: 15px; }
+        .related-body h3 { font-size: 16px; margin: 6px 0 10px; }
+        .related-body a { color: var(--color-primary); font-size: 14px; font-weight: 700; float: right; }
+
+        @media (max-width: 768px) {
+            .product-box, .two-col, .related-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section - NOVA STORE - Developed by Abdulrahim -->
+
+    <header class="main-header">
+        <div class="header-container">
+
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.5"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 20 6.5v11L12 22 4 17.5v-11L12 2Z"/>
+                        <path d="m4 6.5 8 5 8-5M12 11.5V22"/>
+                    </svg>
+                </span>
+                <span>NOVA STORE</span>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="catalogue.html" class="active">Catalogue</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+
+                <!-- Search -->
+                <form class="search-box" action="catalogue-search.html">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 5 5"/>
+                    </svg>
+                    <input type="search" name="q"
+                           placeholder="Search headphones, lamps...">
+                </form>
+
+                <!-- Account -->
+                <a href="login.html" class="header-link">
+                    
+                    <span>Log In</span>
+                </a>
+                <a href="register.html" class="header-link">
+                    
+                    <span>Register</span>
+                </a>
+
+                <!-- Cart -->
+                <a href="cart.html" class="header-link cart-link">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 7h12l1 14H5L6 7Z"/>
+                        <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+                    </svg>
+                    <span>Cart</span>
+                    <span class="cart-count">2</span>
+                </a>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <p class="breadcrumb">
+            <a href="index.html">Home</a> / <a href="catalogue.html">Catalogue</a> / <strong>Nova Glide Wireless Mouse</strong>
+        </p>
+
+        <section class="card product-box">
+            <img src="images/products/Product_7.jpeg" alt="Nova Glide Wireless Mouse" class="product-img">
+
+            <div class="product-info">
+                <span class="tag">Desk &amp; Workspace</span>
+                <h1>Nova Glide Wireless Mouse</h1>
+                <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9733; 4.7 (64 reviews) <span>&#10003; In Stock</span></p>
+
+                <p class="price">$79.00 <span class="old-price">$95.00</span></p>
+                <p class="desc">
+                    Ultra-light 62g wireless mouse with an aluminum scroll wheel, 26,000 DPI optical sensor,
+                    Bluetooth + 2.4GHz wireless modes, and up to 90 hours of battery life.
+                </p>
+
+                <form action="cart.html" method="get">
+                    <div class="options">
+                        <strong>Edition:</strong><br><br>
+                        <label><input type="radio" name="edition" value="dual" checked> Dual Wireless (2.4G + BT)</label>
+                        <label><input type="radio" name="edition" value="pro"> Pro 4K Receiver</label>
+                    </div>
+
+                    <div class="buy-row">
+                        <input type="number" name="qty" value="1" min="1" max="10" class="qty-input">
+                        <button type="submit" class="btn btn-primary">Add to Cart</button>
+                        <a href="checkout.html" class="btn btn-dark">Buy Now</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="two-col">
+            <div class="card">
+                <h2>Specifications</h2>
+                <table>
+                    <tr><th>Sensor</th><td>26,000 DPI Optical Sensor</td></tr>
+                    <tr><th>Weight</th><td>62 g Ultra-Light</td></tr>
+                    <tr><th>Scroll Wheel</th><td>CNC Aluminum Wheel</td></tr>
+                    <tr><th>Battery Life</th><td>Up to 90 Hours (USB-C)</td></tr>
+                    <tr><th>Wireless</th><td>2.4 GHz &amp; Bluetooth 5.2</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Customer Reviews</h2>
+                <div class="review">
+                    <strong>Tarek S.</strong> &mdash; &#9733;&#9733;&#9733;&#9733;&#9733;
+                    <p>Very lightweight and smooth. Switching between laptop and desktop is instant.</p>
+                </div>
+                <div class="review">
+                    <strong>Mariam K.</strong> &mdash; &#9733;&#9733;&#9733;&#9733;&#9734;
+                    <p>The aluminum wheel feels great and the battery lasts for weeks.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 style="margin-bottom: 16px;">Related Products</h2>
+            <div class="related-grid">
+                <div class="related-card">
+                    <img src="images/products/Product_6.jpeg" alt="Nova Key75 Mechanical Keyboard">
+                    <div class="related-body">
+                        <span class="tag">Desk &amp; Workspace</span>
+                        <h3>Nova Key75 Mechanical Keyboard</h3>
+                        <strong>$149.00</strong>
+                        <a href="product-06.html">View &rarr;</a>
+                    </div>
+                </div>
+                <div class="related-card">
+                    <img src="images/products/Product_8.jpeg" alt="Nova Lift Aluminum Laptop Stand">
+                    <div class="related-body">
+                        <span class="tag">Desk &amp; Workspace</span>
+                        <h3>Nova Lift Aluminum Laptop Stand</h3>
+                        <strong>$65.00</strong>
+                        <a href="product-08.html">View &rarr;</a>
+                    </div>
+                </div>
+                <div class="related-card">
+                    <img src="images/products/Product_5.jpeg" alt="Nova Pulse Smart Speaker">
+                    <div class="related-body">
+                        <span class="tag">Audio &amp; Sound</span>
+                        <h3>Nova Pulse Smart Speaker</h3>
+                        <strong>$129.00</strong>
+                        <a href="product-05.html">View &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<!-- Footer Section - NOVA STORE - Developed by Abdulrahim -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- Brand Information -->
+        <div class="footer-column footer-brand">
+            <a href="index.html" class="footer-logo">
+                <span class="footer-logo-icon">N</span>
+                NOVA STORE
+            </a>
+
+            <p>
+                Discover premium technology products designed
+                to make your everyday life smarter and easier.
+            </p>
+
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="LinkedIn">IN</a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalogue.html">Catalogue</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-column">
+            <h3>Customer Service</h3>
+            <ul>
+                <li><a href="login.html">My Account</a></li>
+                <li><a href="cart.html">Shopping Cart</a></li>
+                <li><a href="checkout.html">Checkout</a></li>
+                <li><a href="contact.html">Help & Support</a></li>
+            </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer-column">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="catalogue-category.html">Audio & Sound</a></li>
+                <li><a href="catalogue-category.html">Desk & Workspace</a></li>
+                <li><a href="catalogue-category.html">Smart Lighting</a></li>
+                <li><a href="catalogue.html">All Products</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <p>&copy; 2026 NOVA STORE. All rights reserved.</p>
+
+        <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+    </div>
+
+</footer>
+
+</body>
+</html>

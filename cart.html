@@ -1,0 +1,311 @@
+<!--
+    Team: NOVA STORE
+    Page: Shopping Cart (cart.html)
+    Developed by: Omar Gamal
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - NOVA STORE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .steps { text-align: center; margin-bottom: 25px; font-size: 14px; color: var(--color-text-secondary); }
+        .steps .active { color: var(--color-primary); font-weight: 700; }
+
+        .cart-layout { display: grid; grid-template-columns: 1.7fr 1fr; gap: 25px; align-items: start; }
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .cart-item:first-child { padding-top: 0; }
+        .cart-item:last-of-type { border-bottom: none; }
+
+        .cart-item img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--color-border);
+        }
+
+        .item-info { flex: 1; }
+        .item-info a { font-size: 17px; font-weight: 700; color: var(--color-navy); }
+        .item-info a:hover { color: var(--color-primary); }
+        .item-info p { font-size: 14px; color: var(--color-text-secondary); margin-top: 4px; }
+
+        .item-actions { text-align: right; }
+        .item-actions strong { display: block; font-size: 18px; margin-bottom: 8px; }
+        .qty-input {
+            width: 58px;
+            padding: 6px;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            text-align: center;
+        }
+        .remove-link { display: block; margin-top: 8px; font-size: 13px; color: var(--color-danger); }
+
+        .cart-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .promo-box { display: flex; gap: 8px; margin: 16px 0; }
+        .promo-box input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+        }
+
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 15px; }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid var(--color-border);
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .btn {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            display: inline-block;
+        }
+        .btn-full { width: 100%; }
+        .btn-outline { background: var(--color-surface); color: var(--color-navy); border: 1px solid var(--color-border); }
+
+        @media (max-width: 768px) {
+            .cart-layout { grid-template-columns: 1fr; }
+            .cart-item { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section - NOVA STORE - Developed by Abdulrahim -->
+
+    <header class="main-header">
+        <div class="header-container">
+
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.5"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 20 6.5v11L12 22 4 17.5v-11L12 2Z"/>
+                        <path d="m4 6.5 8 5 8-5M12 11.5V22"/>
+                    </svg>
+                </span>
+                <span>NOVA STORE</span>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="catalogue.html">Catalogue</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+
+                <!-- Search -->
+                <form class="search-box" action="catalogue-search.html">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 5 5"/>
+                    </svg>
+                    <input type="search" name="q"
+                           placeholder="Search headphones, lamps...">
+                </form>
+
+                <!-- Account -->
+                <a href="login.html" class="header-link">
+                    
+                    <span>Log In</span>
+                </a>
+                <a href="register.html" class="header-link">
+                    
+                    <span>Register</span>
+                </a>
+
+                <!-- Cart -->
+                <a href="cart.html" class="header-link cart-link">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 7h12l1 14H5L6 7Z"/>
+                        <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+                    </svg>
+                    <span>Cart</span>
+                    <span class="cart-count">2</span>
+                </a>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <p class="steps">
+            <span class="active">1. Shopping Cart</span> &rarr; 2. Checkout &rarr; 3. Confirmation
+        </p>
+
+        <h1 style="margin-bottom: 20px;">Your Shopping Cart (2 items)</h1>
+
+        <section class="cart-layout">
+            <form class="card" action="cart.html" method="get">
+                <div class="cart-item">
+                    <img src="images/products/Product_5.jpeg" alt="Nova Pulse Smart Speaker">
+                    <div class="item-info">
+                        <a href="product-05.html">Nova Pulse Smart Speaker</a>
+                        <p>Color: Charcoal Grey &bull; Audio &amp; Sound</p>
+                        <p style="color: var(--color-success);">In Stock</p>
+                    </div>
+                    <div class="item-actions">
+                        <strong>$129.00</strong>
+                        <input type="number" name="qty1" value="1" min="1" max="10" class="qty-input">
+                        <a href="cart.html" class="remove-link">Remove</a>
+                    </div>
+                </div>
+
+                <div class="cart-item">
+                    <img src="images/products/Product_6.jpeg" alt="Nova Key75 Mechanical Keyboard">
+                    <div class="item-info">
+                        <a href="product-06.html">Nova Key75 Mechanical Keyboard</a>
+                        <p>Switch: Tactile Brown &bull; Desk &amp; Workspace</p>
+                        <p style="color: var(--color-success);">In Stock</p>
+                    </div>
+                    <div class="item-actions">
+                        <strong>$149.00</strong>
+                        <input type="number" name="qty2" value="1" min="1" max="10" class="qty-input">
+                        <a href="cart.html" class="remove-link">Remove</a>
+                    </div>
+                </div>
+
+                <div class="cart-footer">
+                    <a href="catalogue.html" style="color: var(--color-primary); font-weight: 700;">&larr; Continue Shopping</a>
+                    <button type="submit" class="btn btn-outline">Update Cart</button>
+                </div>
+            </form>
+
+            <aside class="card">
+                <h2>Order Summary</h2>
+
+                <form class="promo-box" action="cart.html" method="get">
+                    <input type="text" name="promo" placeholder="Promo code">
+                    <button type="submit" class="btn btn-primary">Apply</button>
+                </form>
+
+                <div class="summary-row"><span>Subtotal</span><strong>$278.00</strong></div>
+                <div class="summary-row"><span>Shipping</span><strong style="color: var(--color-success);">FREE</strong></div>
+                <div class="summary-row"><span>Tax (8%)</span><strong>$22.24</strong></div>
+
+                <div class="total-row"><span>Total</span><span>$300.24</span></div>
+
+                <a href="checkout.html" class="btn btn-primary btn-full">Proceed to Checkout</a>
+            </aside>
+        </section>
+    </main>
+
+<!-- Footer Section - NOVA STORE - Developed by Abdulrahim -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- Brand Information -->
+        <div class="footer-column footer-brand">
+            <a href="index.html" class="footer-logo">
+                <span class="footer-logo-icon">N</span>
+                NOVA STORE
+            </a>
+
+            <p>
+                Discover premium technology products designed
+                to make your everyday life smarter and easier.
+            </p>
+
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="LinkedIn">IN</a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalogue.html">Catalogue</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-column">
+            <h3>Customer Service</h3>
+            <ul>
+                <li><a href="login.html">My Account</a></li>
+                <li><a href="cart.html">Shopping Cart</a></li>
+                <li><a href="checkout.html">Checkout</a></li>
+                <li><a href="contact.html">Help & Support</a></li>
+            </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer-column">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="catalogue-category.html">Audio & Sound</a></li>
+                <li><a href="catalogue-category.html">Desk & Workspace</a></li>
+                <li><a href="catalogue-category.html">Smart Lighting</a></li>
+                <li><a href="catalogue.html">All Products</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <p>&copy; 2026 NOVA STORE. All rights reserved.</p>
+
+        <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+    </div>
+
+</footer>
+
+</body>
+</html>
